@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>旧版单例结构夹具</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body, #stage { height: auto; overflow: visible; }
+  #stage { position: static; transform: none; }
+  #track, #chrome { display: none; }
+  .slide { position: relative; inset: auto; visibility: visible; height: 720px; break-after: page; }
+  .slide:not(:has(~ .slide)) { break-after: auto; }
+}
+</style>
+</head>
+<body><main id="stage">
+  <div id="chrome"><span class="deck-title">旧版单例版式</span><span id="pn">01 / 05</span></div>
+  <section class="slide has-compare-art">
+    <h1>两种状态</h1>
+    <div class="compare"><article><h2>左</h2><p>合上。</p></article><article><h2>右</h2><p>打开。</p></article></div>
+    <figure class="compare-art"><img src="assets/style-diptych.webp" alt="合页与开页"><figcaption>风格样张</figcaption></figure>
+  </section>
+  <section class="slide has-wide-art">
+    <h1>并排观察</h1>
+    <figure class="evidence-preview"><img src="assets/style-conversation.webp" alt="两种纸页位置"><figcaption>风格样张</figcaption></figure>
+  </section>
+  <section class="slide">
+    <h1>四个画面</h1>
+    <div class="everyday-grid">
+      <figure><img src="assets/style-person.webp" alt="成人坐在桌前"><figcaption>人物</figcaption></figure>
+      <figure><img src="assets/style-conversation.webp" alt="两人和一张纸"><figcaption>关系</figcaption></figure>
+      <figure><img src="assets/style-building.webp" alt="门窗相邻"><figcaption>场景</figcaption></figure>
+      <figure><img src="assets/style-paper.webp" alt="纸页从夹中抽出"><figcaption>物件</figcaption></figure>
+    </div>
+  </section>
+  <section class="slide">
+    <h1>同一个物件</h1>
+    <div class="illustrated">
+      <ol class="sequence">
+        <li><span class="s-key">先</span>把纸收在夹内。</li>
+        <li><span class="s-key">后</span>把纸取出。</li>
+      </ol>
+      <figure><img src="assets/style-paper.webp" alt="文件夹与抽出的空白纸"><figcaption>风格样张</figcaption></figure>
+    </div>
+  </section>
+  <section class="slide s-end">
+    <h1>链接仍可点击</h1>
+    <p class="closing"><a href="https://example.com/">外部引文链接示例</a></p>
+  </section>
+  <div id="track"><input id="seek" type="range" min="1" max="5" value="1" aria-label="选择页码"></div>
+</main>
+<script defer src="assets/deck.js"></script>
+</body>
+</html>

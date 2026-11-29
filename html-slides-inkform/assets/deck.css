@@ -1,0 +1,308 @@
+/* ============================================================
+   设计系统：改主题只动这一段
+   ============================================================ */
+:root{
+  --paper:#ffffff; --ink:#000000; --body:#262626;
+  --muted:#5e5e5e; --line:#e5e5e5; --rule:#c8c8c8; --backdrop:#161616;
+  /* Latin 字体在前：CJK 字体的 ’ 是全角，会把 Won’t 拆成 Won’  t */
+  --sans:"Inter","Helvetica Neue","Arial","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--backdrop);color:var(--body);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,p,figure,dl,dd,ul,ol{margin:0;padding:0}
+li{list-style:none}
+
+/* ---------- 舞台 ---------- */
+#stage{position:absolute;top:50%;left:50%;width:1280px;height:720px;overflow:hidden;
+       background:var(--paper);transform:translate(-50%,-50%) scale(var(--scale,1))}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;
+       padding:112px 104px 78px;background:var(--paper);visibility:hidden}
+.slide.active{visibility:visible;animation:fade-in 150ms ease-out}
+@keyframes fade-in{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide.active{animation:none}}
+.slide.has-sources{padding-bottom:110px}
+.slide.sources-pair{padding-bottom:126px}
+.slide.sources-long{padding-bottom:144px}
+
+/* ---------- 每页常驻：左上标题 / 右上页码 ---------- */
+.chrome{position:absolute;top:42px;left:104px;right:104px;display:flex;
+        align-items:baseline;justify-content:space-between;gap:24px;
+        color:var(--muted);font-size:19px;font-weight:500;pointer-events:none}
+.deck-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-title .deck-title{visibility:hidden}
+.page-number{flex:none;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.page-number b{color:var(--ink);font-weight:700}
+
+/* ---------- 底部进度线 ---------- */
+#track{position:absolute;z-index:3;inset:auto 104px 26px;height:2px;background:var(--line);pointer-events:none}
+#track::after{position:absolute;inset:0;background:var(--muted);opacity:.8;
+              transform:scaleX(var(--progress,0));transform-origin:left;content:""}
+#seek{position:absolute;inset:50% 0 auto;width:100%;height:24px;margin:0;opacity:0;
+      transform:translateY(-50%);pointer-events:auto;cursor:pointer}
+#seek:disabled{pointer-events:none}
+
+/* ---------- 文字层级 ---------- */
+h1{max-width:1072px;color:var(--ink);font-size:53px;line-height:1.23;
+   font-weight:650;letter-spacing:-.035em;text-wrap:balance}
+h1.long-title{font-size:47px}
+.eyebrow{margin-bottom:17px;color:var(--muted);font-size:22px;line-height:1.3;font-weight:650}
+.lead{margin-top:24px;color:var(--ink);font-size:31px;line-height:1.5;font-weight:550}
+.body-copy{max-width:978px;margin-top:32px}
+.body-copy p{font-size:28px;line-height:1.55}
+.body-copy p+p{margin-top:16px}
+.body-copy .takeaway{color:var(--ink);font-weight:600}
+.compact-copy .body-copy p,.compact-copy .copy p{font-size:25px;line-height:1.45}
+.compact-copy .body-copy p+p,.compact-copy .copy p+p{margin-top:12px}
+strong{color:var(--ink);font-weight:700}
+
+/* ---------- 封面 ---------- */
+.s-title{justify-content:center}
+.s-title h1{font-size:86px;line-height:1.14;max-width:1120px}
+.s-title h1.en{font-size:72px;line-height:1.16}
+.s-title h1.en.long-title{font-size:64px}
+.s-title .subtitle{margin-top:21px;font-size:39px;line-height:1.4;color:var(--ink)}
+.s-title .cover-meta{margin-top:64px;color:var(--muted);font-size:23px;line-height:1.5}
+
+/* ---------- 目录 ---------- */
+.s-agenda{justify-content:center}
+.s-agenda ol{margin-top:44px;max-width:1000px;width:100%}
+.s-agenda li{display:grid;grid-template-columns:96px 1fr;align-items:baseline;
+             padding:19px 0;border-top:1px solid var(--line)}
+.s-agenda li:last-child{border-bottom:1px solid var(--line)}
+.s-agenda .no{color:var(--muted);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.s-agenda .item{color:var(--ink);font-size:31px;line-height:1.4;font-weight:550}
+
+/* ---------- 转折 / 金句 / 结尾 ---------- */
+.s-turn{justify-content:center}
+.s-turn h1{font-size:70px;line-height:1.32;max-width:1020px}
+.s-turn h1.long-title{font-size:62px}
+.s-quote{justify-content:center}
+.s-quote h1{font-size:62px;line-height:1.38;max-width:1040px;font-weight:600}
+.s-quote .attribution{margin-top:34px;color:var(--muted);font-size:24px}
+.s-end{justify-content:center}
+.s-end h1{font-size:64px;line-height:1.3;max-width:1020px}
+.s-end .closing{margin-top:34px;color:var(--muted);font-size:24px}
+
+/* ---------- 要点列表 ---------- */
+ul.s-list,.slide.s-list ul{margin:auto 0;padding-top:36px;max-width:1040px}
+.s-list li{padding:22px 0;border-top:2px solid var(--line)}
+.s-list li:last-child{border-bottom:2px solid var(--line)}
+.s-list .term{display:block;margin-bottom:8px;color:var(--ink);font-size:30px;line-height:1.4;font-weight:650}
+.s-list .desc{font-size:25px;line-height:1.5}
+
+/* ---------- 三项并列 ---------- */
+.slide:not(.s-cards) .s-cards,.slide.s-cards > .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px;
+         align-content:center;margin-top:52px;flex:1 1 auto;min-height:0}
+.s-cards article{border-top:2px solid var(--line);padding-top:18px}
+.s-cards h2{color:var(--ink);font-size:29px;line-height:1.35;margin-bottom:12px}
+.s-cards p{font-size:24px;line-height:1.5}
+
+/* ---------- 先后步骤 ---------- */
+.slide:not(.s-seq) .s-seq,.slide.s-seq > .sequence{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:44px;
+       align-content:center;margin-top:64px;flex:1 1 auto;min-height:0}
+.s-seq .step{border-top:2px solid var(--line);padding-top:18px}
+.s-seq .no{display:block;margin-bottom:14px;color:var(--ink);font-size:33px;font-weight:700;
+           font-variant-numeric:tabular-nums}
+.s-seq h2{color:var(--ink);font-size:26px;line-height:1.4;margin-bottom:10px}
+.s-seq p{font-size:24px;line-height:1.5}
+
+/* ---------- 单图加短句 ---------- */
+.illustrated{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:49px;
+             align-items:center;flex:1 1 auto;min-height:0;margin-top:17px}
+.illustrated figure{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:0}
+.illustrated img{display:block;width:100%;height:auto;min-height:0;max-height:391px;
+                 object-fit:contain;filter:none}
+.illustrated .copy .lead{margin:0 0 17px;font-weight:650}
+.illustrated figcaption{text-align:center;color:var(--muted);font-size:17px;line-height:1.4}
+
+/* ---------- 全幅图（论文原图，不加滤镜） ---------- */
+.figure-wide{display:flex;flex-direction:column;justify-content:center;flex:1 1 auto;min-height:0;margin-top:24px}
+.figure-wide img{display:block;width:100%;height:auto;min-height:0;max-height:452px;
+                 object-fit:contain;filter:none}
+.figure-wide figcaption{margin-top:10px;color:var(--muted);font-size:17px;line-height:1.4;text-align:center}
+
+/* ---------- 图表（charts.js 渲染为 SVG） ---------- */
+.chart{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;margin-top:16px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:var(--sans)}
+.chart figcaption{margin-top:10px;color:var(--muted);font-size:17px;line-height:1.4}
+
+/* ---------- 双栏对照 ---------- */
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:65px;margin-top:41px}
+.compare article{border-top:2px solid var(--line);padding-top:16px}
+.compare h2{font-size:30px;line-height:1.35;color:var(--ink);margin-bottom:12px}
+.compare p{font-size:27px;line-height:1.53}
+.compare p+p{margin-top:10px}
+
+/* ---------- 数据 ---------- */
+.evidence{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+          align-items:center;gap:65px;margin-top:41px}
+.measure{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:13px;color:var(--ink)}
+.measure strong{font-size:87px;letter-spacing:-.06em;line-height:1.05;white-space:nowrap}
+.measure span{font-size:28px;font-weight:600}
+.measure-note{margin-top:21px;color:var(--muted);font-size:25px;line-height:1.42}
+.detail h2{font-size:30px;line-height:1.35;color:var(--ink);margin-bottom:12px}
+.detail p{font-size:27px;line-height:1.53}
+.detail p+p{margin-top:10px}
+
+/* ---------- 表格 ---------- */
+table{width:100%;margin-top:34px;border-collapse:collapse;text-align:left;font-size:24px}
+.symbols table{margin-top:0}
+caption{padding-bottom:10px;text-align:left;font-weight:650;font-size:24px;color:var(--body)}
+th{border-top:2px solid var(--line);padding:12px 16px 2px 0;font-weight:500;color:var(--body)}
+td{padding:8px 16px 8px 0;vertical-align:top;line-height:1.45}
+td:first-child{color:var(--ink);font-weight:650}
+.comparison-values{font-size:44px;line-height:1.2;font-variant-numeric:tabular-nums}
+.table-note{margin-top:14px;color:var(--muted);font-size:17px;line-height:1.4}
+
+/* ---------- 模型设定 ---------- */
+.symbols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;
+         gap:56px;margin-top:36px;flex:1 1 auto;min-height:0}
+.symbols table{margin-top:0;font-size:28px}
+.symbols td{padding:10px 14px}
+.symbols td:first-child{font-weight:650;white-space:nowrap}
+.assumptions h2{font-size:25px;color:var(--ink);margin-bottom:14px}
+.assumptions p{font-size:25px;line-height:1.5}
+.assumptions p+p{margin-top:12px}
+.tag{display:inline-block;min-width:2.1em;color:var(--ink);font-weight:700}
+
+/* ---------- 命题 ---------- */
+.prop-statement{margin-top:30px;max-width:1040px;font-size:28px;line-height:1.6}
+.proof-idea{margin-top:0;padding-top:16px;border-top:1px solid var(--line);
+            max-width:1040px;font-size:26px;line-height:1.55;color:var(--body)}
+.proof-idea b{color:var(--ink)}
+
+/* ---------- 公式 ---------- */
+.math-block{margin:28px 0;font-size:54px;transform-origin:left top}
+.math-block .katex-display{margin:0}
+.derive-row{margin-top:28px}
+.derive-row .why{margin-top:28px;color:var(--muted);font-size:26px;line-height:1.45}
+.katex{font-size:1.05em}
+/* 公式里的中文回落到正文字体，避免与西文数学字体断裂 */
+.katex .cjk_fallback{font-family:var(--sans);font-style:normal}
+
+/* ---------- 参考资料（页脚唯一允许的小字） ---------- */
+.sources{position:absolute;left:104px;right:104px;bottom:43px;display:grid;gap:3px;color:var(--muted)}
+.sources p{font-size:16px;line-height:1.38}
+.source-label{margin-right:.55em;color:var(--body);font-weight:650;white-space:nowrap}
+.sources a{color:inherit;text-decoration:none;text-underline-offset:.16em;overflow-wrap:anywhere}
+.sources a:hover{text-decoration:underline}
+
+/* Legacy B chrome is read once and materialized as the per-slide header. */
+#chrome[data-inkform-legacy-hidden]{display:none!important}
+#seek:focus-visible{opacity:1;outline:2px solid var(--ink);accent-color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.slide > :not(.chrome,.sources){min-width:0}
+.slide :is(.compare,.evidence,.s-cards,.s-seq){align-self:stretch}
+.slide :is(.copy,.sequence)>p{font-size:28px;line-height:1.55}
+.slide :is(.copy,.sequence)>p+p{margin-top:16px}
+.slide .copy .lead{font-size:31px}
+figcaption,.specimen-caption{color:var(--muted);font-size:17px;line-height:1.4}
+figcaption{margin-top:10px}
+.illustrated .copy p{font-size:28px}
+.s-math-sketch .illustrated img{max-height:320px;filter:none}
+.s-math-sketch .illustrated figure{align-items:center}
+.s-math-sketch .illustrated img{width:min(100%,425px)}
+
+.pair,.triptych,.everyday-grid{display:grid;align-items:center}
+.pair,.triptych{margin-top:28px;flex:1 1 auto;align-content:center}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.triptych{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.pair figure,.triptych figure,.everyday-grid figure{min-width:0}
+.pair img,.triptych img,.everyday-grid img,
+.s-diptych > figure img,.s-triptych > figure img,
+.compare-art img,.evidence-preview img{
+  display:block;width:100%;object-fit:contain;filter:none
+}
+.pair img{height:306px}
+.triptych img{height:245px}
+.pair figcaption,.triptych figcaption,.everyday-grid figcaption,
+.group-caption,.specimen-caption{text-align:center}
+.group-caption,.specimen-caption{margin-top:12px}
+.pair + .group-caption,.triptych + .group-caption{margin-top:0}
+.s-diptych > figure,.s-triptych > figure{
+  margin-top:24px;flex:1 1 auto;display:grid;align-content:center;text-align:center
+}
+.s-diptych > figure img,.s-triptych > figure img{height:390px}
+.everyday-grid{
+  margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;
+  align-content:center;align-items:start;flex:1
+}
+.everyday-grid img{height:155px}
+.everyday-grid figcaption{margin-top:6px;min-height:2.8em}
+.s-triptych[data-specimen="wall"] .triptych{gap:12px 38px;margin-top:16px}
+.s-triptych[data-specimen="wall"] figure{display:grid;justify-items:center;grid-template-rows:170px auto}
+.s-triptych[data-specimen="wall"] img{
+  width:min(100%,var(--sample-width,100%));height:100%;object-fit:contain;
+  object-position:center calc(100% + var(--sample-offset,0px));
+}
+/* The six originals carry different amounts of white space below the ink. */
+.s-triptych[data-specimen="wall"] figure:nth-child(1){--sample-width:284px;--sample-offset:-20px}
+.s-triptych[data-specimen="wall"] figure:nth-child(2){--sample-offset:1px}
+.s-triptych[data-specimen="wall"] figure:nth-child(3){--sample-width:232px;--sample-offset:-10px}
+.s-triptych[data-specimen="wall"] figure:nth-child(4){--sample-width:256px;--sample-offset:-9px}
+.s-triptych[data-specimen="wall"] figure:nth-child(5){--sample-offset:8px}
+.s-triptych[data-specimen="wall"] figure:nth-child(6){--sample-width:256px;--sample-offset:-20px}
+.s-triptych[data-specimen="wall"] figcaption{margin-top:4px}
+.s-triptych[data-specimen="wall"] .specimen-caption{margin-top:8px}
+.s-compare-art .compare,.has-compare-art .compare{margin-top:24px}
+.sequence li{font-size:26px;line-height:1.5;padding:15px 0;border-bottom:1px solid var(--line)}
+.sequence li:first-child{border-top:1px solid var(--line)}
+.sequence :is(time,.s-key){display:inline-block;font-weight:650;margin-right:1em}
+.slide:has(>.eyebrow)>h1{margin-bottom:0}
+.s-assumption table,.s-lit table,.research-comparison{table-layout:fixed}
+[data-table="scenario"] :is(td,th){padding-block:5px}
+.chart svg{max-height:410px}
+.chart figcaption{text-align:center}
+.derive-row .math-block{margin-block:0}
+.math-block{overflow:clip}
+.math-block .katex-display > .katex{
+  display:block;width:max-content;min-width:100%;transform-origin:left top;
+}
+.math-block .katex-display > .katex > .katex-html{
+  white-space:nowrap;padding-inline-end:var(--math-tag-space,0px)
+}
+.math-block .katex-display.leqno > .katex > .katex-html{
+  padding-inline-start:var(--math-tag-space,0px);padding-inline-end:0
+}
+.math-block[data-scaled] .katex-display > .katex{transform:scale(var(--math-scale))}
+.slide:is(.s-derive,.s-math-sketch) .math-block .katex-display > .katex{text-align:left}
+
+/* Keep the caption in its own row when the title or comparison wraps. */
+.compare-art,.evidence-preview{
+  display:grid;flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr) auto;
+  align-items:center;text-align:center;
+}
+.compare-art{margin-top:16px}
+.compare-art :is(.pair,.triptych){margin-top:0}
+.evidence-preview{margin-top:24px}
+.compare-art img,.evidence-preview img{height:100%;min-height:0}
+.compare-art img{max-height:290px}
+.evidence-preview img{max-height:452px}
+
+.symbols tbody tr{border-top:1px solid var(--line)}
+.symbols tbody th{border:0;text-align:left;width:32%;padding:10px 14px 10px 0}
+/* Keep the relation specimen's two columns close to the illustration. */
+[data-deck="inkform-specimen"] .s-compare-art > .compare{
+  width:min(100%,760px);gap:32px;margin-inline:auto;
+}
+[data-deck="inkform-specimen"] .s-wide .evidence-preview img{max-height:356px}
+
+/* Specimen spacing, applied only to the pages with these fixed examples. */
+[data-deck="inkform-specimen"] #slide-05{
+  padding-block:86px 53px
+}
+[data-deck="inkform-specimen"] #slide-05 :is(.derive-row,.why){margin-top:24px}
+[data-deck="inkform-specimen"] #slide-13 .everyday-grid{
+  width:min(100%,860px);align-self:center;margin-top:14px;gap:12px 48px
+}
+[data-deck="inkform-specimen"] #slide-13 .everyday-grid img{
+  width:min(100%,264px);height:165px;margin-inline:auto;object-fit:contain
+}
+[data-deck="inkform-specimen"] #slide-13 .everyday-grid figcaption{min-height:0}
+[data-deck="inkform-specimen"] #slide-17 .triptych img{
+  width:100%;height:100%;object-fit:contain;object-position:center
+}
+[data-deck="inkform-specimen"] #slide-23 > .s-seq{margin-top:40px;gap:28px}

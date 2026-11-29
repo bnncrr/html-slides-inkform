@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>inkform · 墨与式</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/deck.css">
+  <link rel="stylesheet" href="print.css" media="print">
+  <style>
+    #slide-06 .table-note, #slide-07 .table-note { font-size: 24px; }
+    #slide-06 .table-note { margin-top: auto; }
+    #slide-07 .symbols tbody th { width: 22%; }
+    #slide-12 { padding-block: 96px 40px; }
+    #slide-12 > .lead { margin-top: 10px; font-size: 28px; line-height: 1.35; text-wrap: balance; }
+    #slide-12 .everyday-grid {
+      width: min(100%, 1000px);
+      align-self: center;
+      margin-top: 0;
+      gap: 8px 48px;
+    }
+    #slide-12 .everyday-grid img {
+      width: min(100%, 264px); height: 165px; margin-inline: auto; object-fit: contain;
+    }
+    #slide-12 .everyday-grid figcaption { min-height: 0; }
+    #slide-12 > .group-caption { margin-top: 8px; }
+    [data-table="tools"] col:first-child { width: 22%; }
+    [data-table="tools"] col:nth-child(2) { width: 48%; }
+    [data-table="tools"] col:last-child { width: 30%; }
+    [data-table="tools"] :is(th, td) { line-height: 1.35; }
+    [data-table="tools"] td { padding-block: 7px; }
+    #slide-15 > .s-seq {
+      grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 40px;
+    }
+    #slide-16 li, #slide-18 li { padding-block: 17px; }
+    #slide-16 .term, #slide-18 .term { display: inline-block; min-width: 9em; margin-bottom: 0; }
+    #slide-17 { padding-bottom: 52px; }
+    #slide-17 > .lead { margin-top: 20px; }
+    #slide-17 .uses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 38px;
+      margin-top: 18px;
+      flex: 1;
+      align-content: center;
+    }
+    #slide-17 .uses-grid figure { text-align: center; min-width: 0; }
+    #slide-17 .uses-grid img { display: block; width: 100%; height: 140px; object-fit: contain; }
+    #slide-17 .uses-grid figcaption { font-size: 18px; font-weight: 650; margin-top: 2px; }
+    #slide-17 .use-note { display: block; font-size: 16px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    #slide-18 .term { min-width: 11em; }
+    #slide-19 code { font-size: 24px; white-space: nowrap; }
+    #slide-19 .closing { margin-top: 36px; color: var(--muted); font-size: 24px; line-height: 1.5; }
+    #slide-22 .closing a { color: inherit; text-underline-offset: .16em; }
+  </style>
+</head>
+<body>
+<main id="stage" aria-label="幻灯片">
+  <section class="slide s-title" id="slide-01">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>01</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>inkform · 墨与式</h1>
+    <p class="subtitle">一套黑白极简的 HTML 幻灯片系统</p>
+    <p class="cover-meta">公式用 LaTeX，机制用简笔画</p>
+  </section>
+
+  <section class="slide" id="slide-02">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>02</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>它是一条从讲稿到 PDF 的流水线。</h1>
+    <p class="lead">输入一份讲稿或论文，输出可双击播放的 HTML、矢量 PDF 和单文件。</p>
+    <div class="body-copy">
+      <p>版式固定，内容自由。用同一套页型安排自己的判断、依据和顺序。</p>
+      <p>公式写出推导，简笔画交代动作和条件，表格对齐待核对的值。</p>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-03">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>03</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>文字、图表和插图常常各说各的。</h1>
+    <div class="compare">
+      <article><h2>只有文字和图表</h2><p>公式被塞进截图，<br>改一个符号就要重做。</p><p>机制只能靠长句。</p></article>
+      <article><h2>只有装饰图</h2><p>图很好看，但说不清<br>谁在行动、条件变了什么。</p><p>图和论证脱节，读者只记住画面。</p></article>
+    </div>
+    <div class="body-copy"><p class="takeaway">公式和简笔画被当成装饰，而不是论证的一部分。</p></div>
+  </section>
+
+  <section class="slide s-turn" id="slide-04">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>04</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>把公式和简笔画分成两种语域。</h1>
+  </section>
+
+  <section class="slide" id="slide-05">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>05</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>一页靠什么成立，就用哪种语域。</h1>
+    <table class="research-comparison">
+      <colgroup><col style="width:20%"><col style="width:38%"><col style="width:42%"></colgroup>
+      <thead><tr><th scope="col">语域</th><th scope="col">承载的内容</th><th scope="col">可选页型</th></tr></thead>
+      <tbody>
+        <tr><td>公式 M</td><td>推导、命题、符号、阈值</td><td>符号表、推导、命题、假设开关</td></tr>
+        <tr><td>简笔画 S</td><td>动作、位置、物件、条件差</td><td>单图、双联、三联、四格</td></tr>
+        <tr><td>共享</td><td>组织结构与呈现证据</td><td>封面、目录、转折、数据、表格、结尾</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide s-derive" id="slide-06">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>06</b> / <span class="tot">22</span></span>
+    </header>
+    <p class="eyebrow">判定</p>
+    <h1>判定只看三件事：D、I、N。</h1>
+    <div class="derive-row">
+      <div class="math-block">\[D=\#\text{行间},\enspace I=\#\text{行内},\enspace N=\#\text{新符号}\]</div>
+      <p class="why">分别数行间公式行、含行内公式的正文段，以及首次出现的符号。</p>
+    </div>
+    <div class="derive-row">
+      <div class="math-block">\[D\ge 2\ \lor\ I\ge 3\ \lor\ N\ge 3\;\Rightarrow\;\text{M 主位}\tag{1}\]</div>
+      <p class="why">按计数，任一项达到阈值就用 M 主位。公式是核验结论的必要条件时，也用 M 主位。</p>
+    </div>
+    <p class="table-note">D/I/N 只数本页；页脚来源和普通百分比不计。</p>
+  </section>
+
+  <section class="slide s-setup" id="slide-07">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>07</b> / <span class="tot">22</span></span>
+    </header>
+    <p class="eyebrow">20 分钟主讲预算</p>
+    <h1>先把符号的对象、单位、范围写清。</h1>
+    <div class="symbols">
+      <div>
+        <table aria-label="主讲预算的符号与单位"><tbody>
+          <tr><th scope="row">\(n\)</th><td>总页数（页）</td></tr>
+          <tr><th scope="row">\(t_i\)</th><td>第 <var>i</var> 页时长（秒）</td></tr>
+          <tr><th scope="row">\(T\)</th><td>总时长（秒）</td></tr>
+          <tr><th scope="row">\(n_M,\ n_S\)</th><td>公式稿／简笔画稿的总页数（页）</td></tr>
+        </tbody></table>
+        <p class="table-note">只列本页会用到的量；单位写在括号里。</p>
+      </div>
+      <div class="assumptions">
+        <h2>假设</h2>
+        <p><span class="tag">A1</span>每页只计一次。</p>
+        <p><span class="tag">A2</span>共享页按实际任务计时。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide s-derive" id="slide-08">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>08</b> / <span class="tot">22</span></span>
+    </header>
+    <p class="eyebrow">20 分钟主讲预算</p>
+    <h1>先算总时长，再定页数上限。</h1>
+    <div class="derive-row">
+      <div class="math-block">\[T=\sum\nolimits_{i=1}^{n}t_i\le 1200\tag{1}\]</div>
+      <p class="why">20 分钟 = 1,200 秒；总时长是逐页时长之和。</p>
+    </div>
+    <div class="derive-row">
+      <div class="math-block">\[n_M\le 24,\qquad n_S\le 42\tag{2}\]</div>
+      <p class="why">两种语域的总页数上限不同；S 稿一页更短。</p>
+    </div>
+  </section>
+
+  <section class="slide s-prop" id="slide-09">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>09</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>推导页的承重公式不超过四个。</h1>
+    <div class="prop-statement">
+      <p>若一页推导需要第 5 个行间式，说明它包含两个独立论证。</p>
+      <div class="math-block">\[n_{\text{display}}\le 4\]</div>
+    </div>
+    <p class="proof-idea"><b>直觉：</b>读者在一页内只能跟住一条推导链。<br>超过四个，通常该拆页。</p>
+  </section>
+
+  <section class="slide" id="slide-10">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>10</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>一幅图只承担一个关系。</h1>
+    <div class="illustrated">
+      <div class="copy">
+        <p class="lead">图里只画动作、位置和物件。</p>
+        <p>文字给判断，不给图配音；遮住图仍能读懂文字，遮住文字仍能读出关系。</p>
+      </div>
+      <figure>
+        <img src="assets/scene-discuss.webp" alt="两个人坐在同一张桌边，身体朝向桌面中央的同一张稿纸">
+        <figcaption>非纪实示意 · 两个人共读一张纸</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide s-diptych" id="slide-11">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>11</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>同一对象，只改一个条件。</h1>
+    <p class="lead">双联不是两张插图，是一组对照：同尺度、同机位，只改屏幕上的内容。</p>
+    <div class="pair">
+      <figure>
+        <img src="assets/scene-talk-blank.webp" alt="讲者指向空白屏幕，两位听众面向讲者">
+        <figcaption>屏幕无内容</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/scene-talk.webp" alt="讲者和两位听众保持原位，屏幕上增加了一组长短不一的横线">
+        <figcaption>屏幕 A 线组</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide s-quad" id="slide-12">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>12</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>四个画面共同支撑一个判断。</h1>
+    <p class="lead">四格不是四张装饰图；讲、议、备、练各给一个使用时刻，合起来说明同一套图能从准备走到复盘。</p>
+    <div class="everyday-grid">
+      <figure><img src="assets/scene-talk.webp" alt="讲者指向带有几条横线的屏幕，两位听众面向讲者"><figcaption>讲</figcaption></figure>
+      <figure><img src="assets/scene-discuss.webp" alt="两个人坐在桌边，低头看同一张稿纸"><figcaption>议</figcaption></figure>
+      <figure><img src="assets/scene-prepare.webp" alt="一个人坐在笔记本电脑旁整理桌上的稿纸"><figcaption>备</figcaption></figure>
+      <figure><img src="assets/scene-rehearse.webp" alt="一个人拿着提示稿，面向一把空椅子试讲"><figcaption>练</figcaption></figure>
+    </div>
+    <p class="group-caption specimen-caption">非纪实示意 · 四个使用时刻</p>
+  </section>
+
+  <section class="slide" id="slide-13">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>13</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>一个数字要带单位、分母和基准。</h1>
+    <div class="evidence">
+      <div><p class="measure"><strong>27</strong><span>种页型</span></p><p class="measure-note">28 页标本覆盖</p></div>
+      <div class="detail">
+        <p>共享 14、简笔画 7、公式 5、桥 1</p>
+        <p>27 = 14 + 7 + 5 + 1；页型数不等于页数。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-14">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>14</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>调用什么：六个脚本，加一个回归检查。</h1>
+    <table class="research-comparison" data-table="tools">
+      <colgroup><col><col><col></colgroup>
+      <thead><tr><th scope="col">脚本</th><th scope="col">检查或产出</th><th scope="col">何时调用</th></tr></thead>
+      <tbody>
+        <tr><td>check_deck.py</td><td>检查结构、页型和资源</td><td>每次改完</td></tr>
+        <tr><td>validate_math.js</td><td>用 KaTeX 严格解析公式</td><td>有公式时</td></tr>
+        <tr><td>export_deck.py</td><td>审计运行时并导出矢量 PDF</td><td>交付前</td></tr>
+        <tr><td>bundle_single.py</td><td>内联资源，生成单文件</td><td>需要转发时</td></tr>
+        <tr><td>sync_runtime.py</td><td>同步公共运行时</td><td>改模板后</td></tr>
+        <tr><td>prepare_sketch.py</td><td>清理、裁切生成图</td><td>每张图</td></tr>
+        <tr><td>evals/run_checks.py</td><td>回归离线、缺件及边界条件</td><td>发布前</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide" id="slide-15">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>15</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>四步：计划、制作、验收、交付。</h1>
+    <div class="s-seq">
+      <div class="step"><span class="no">01</span><h2>页计划</h2><p>先排语域段，再写页码、<br>页型和一句内容。</p></div>
+      <div class="step"><span class="no">02</span><h2>样张</h2><p>先做 3–5 页样张，<br>给用户看方向。</p></div>
+      <div class="step"><span class="no">03</span><h2>验收</h2><p>跑三条检查命令，<br>逐页截图。</p></div>
+      <div class="step"><span class="no">04</span><h2>交付</h2><p>交 HTML、矢量 PDF <br>和单文件，断网复测。</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-16">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>16</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>交付物是一套可验收的包。</h1>
+    <ul class="s-list">
+      <li><span class="term">可播放标本</span><span class="desc">28 页标本覆盖 27 种页型</span></li>
+      <li><span class="term">制作参考</span><span class="desc">6 份 references</span></li>
+      <li><span class="term">验收工具</span><span class="desc">6 个脚本 + evals</span></li>
+      <li><span class="term">交付文件</span><span class="desc">HTML 目录、矢量 PDF、单文件</span></li>
+    </ul>
+  </section>
+
+  <section class="slide" id="slide-17">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>17</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>同一套页型，服务的六种使用时刻。</h1>
+    <p class="lead">六种时刻，共用同一套页型、线宽和留白；具体页型见 28 页标本。</p>
+    <div class="uses-grid">
+      <figure>
+        <img src="assets/scene-talk.webp" alt="讲者指向带有几条横线的屏幕，两位听众面向讲者">
+        <figcaption>讲<span class="use-note">全幅 · 双联 · 样张墙</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/scene-discuss.webp" alt="两个人坐在桌边，低头看同一张稿纸">
+        <figcaption>议<span class="use-note">关系图 · 双联</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/scene-prepare.webp" alt="一个人坐在笔记本电脑旁整理桌上的稿纸">
+        <figcaption>备<span class="use-note">单图 · 时间线 · 三联</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/scene-rehearse.webp" alt="一个人拿着提示稿，面向一把空椅子试讲">
+        <figcaption>练<span class="use-note">四格 · 样张墙</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/scene-pin.webp" alt="一个人把大纸贴到墙上，另一个人在旁观看">
+        <figcaption>贴<span class="use-note">三联 · 样张墙</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/scene-review.webp" alt="两个人并排看一张大纸，其中一个人用笔在纸上作记号">
+        <figcaption>评<span class="use-note">关系图 · 样张墙</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-18">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>18</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>它不做什么，和它做什么一样重要。</h1>
+    <ul class="s-list">
+      <li><span class="term">不做 WYSIWYG</span><span class="desc">改内容就是改 HTML。</span></li>
+      <li><span class="term">不做动画和营销页</span><span class="desc">只有 150ms 淡入，没有花哨转场。</span></li>
+      <li><span class="term">不做彩色图表和仪表盘</span><span class="desc">只有黑白、数据和文字。</span></li>
+      <li><span class="term">不替你想论证</span><span class="desc">页序和标题仍要你自己定。</span></li>
+    </ul>
+  </section>
+
+  <section class="slide" id="slide-19">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>19</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>复制一个目录，从一页判断开始。</h1>
+    <p class="lead">从模板开始，不从零写 CSS。</p>
+    <div class="body-copy">
+      <p>把 <code>html-slides-inkform/</code> 放进项目的 <code>.agents/skills/</code>。</p>
+      <p>复制技能里的 <code>assets/template/</code> 到工作目录，改 <code>index.html</code>。</p>
+      <p>依次跑 <code>check_deck.py</code>、<code>validate_math.js</code> 和 <code>export_deck.py</code>。</p>
+    </div>
+    <p class="closing">先做 3–5 页样张，再铺满。</p>
+  </section>
+
+  <section class="slide" id="slide-20">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>20</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>28 页标本，覆盖 27 种页型。</h1>
+    <figure class="figure-wide">
+      <img src="assets/template-contact.webp" alt="九页标本排成三行，从左到右依次是封面、符号表、推导、公式展示、图文、四格、关系图、样张墙、图表">
+      <figcaption>从 28 页中取 9 页：封面、符号表、推导、公式展示、图文、四格、关系图、样张墙、图表。</figcaption>
+    </figure>
+  </section>
+
+  <section class="slide" id="slide-21">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>21</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>许可干净，才能真的带走。</h1>
+    <ul class="s-list">
+      <li><span class="term">代码、模板、文档</span><span class="desc">使用 MIT 许可。</span></li>
+      <li><span class="term">KaTeX</span><span class="desc">使用 MIT 许可，20 个 WOFF2 字体与原许可随包交付。</span></li>
+      <li><span class="term">示例场景插图</span><span class="desc">由当前环境的生图工具生成，替换时保留「非纪实示意」。</span></li>
+    </ul>
+  </section>
+
+  <section class="slide s-end" id="slide-22">
+    <header class="chrome">
+      <span class="deck-title">inkform · 墨与式</span>
+      <span class="page-number"><b>22</b> / <span class="tot">22</span></span>
+    </header>
+    <h1>先写清这一页要让观众带走什么。</h1>
+    <p class="closing">inkform · 墨与式</p>
+  </section>
+
+  <div id="track"><input id="seek" type="range" min="1" max="22" value="1" step="1" aria-label="选择页码"></div>
+</main>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/charts.js"></script>
+<script defer src="assets/deck.js"></script>
+</body>
+</html>

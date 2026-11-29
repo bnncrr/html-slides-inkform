@@ -1,0 +1,55 @@
+/* 矢量打印样式：只在 media=print 生效。
+   要求：每页严格 1280×720px（= 960×540pt @96dpi），不缩放、不裁切。 */
+
+@page { size: 1280px 720px; margin: 0; }
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: #fff !important;
+}
+
+/* 必须解除屏幕版的 translate(-50%,-50%) scale()，否则整页内容偏出画布 */
+#stage {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 1280px !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: #fff !important;
+}
+
+/* 进度线、选页控件不打印 */
+#track, #seek { display: none !important; }
+
+/* 所有页强制可见并逐页分页 */
+.slide {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  visibility: visible !important;
+  width: 1280px !important;
+  height: 720px !important;
+  break-after: page;
+  page-break-after: always;
+  animation: none !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* 报告/调试节点绝不进入 PDF */
+body > *:not(#stage) { display: none !important; }
+
+/* Controls may follow the final slide inside the stage. */
+.slide:last-child, .slide:not(:has(~ .slide)) {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+/* Use the prepared grayscale assets directly to avoid raster filter seams. */
+.slide :is(.illustrated,.pair,.triptych,.everyday-grid,.compare-art,.evidence-preview) img,
+.slide:is(.s-diptych,.s-triptych) > figure img { filter: none !important; }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260"
+     role="img" aria-label="线段 x 由相接的 a、b 两段组成" style="background:#fff">
+  <path d="M55 130H425 M55 116V144 M209 116V144 M425 116V144"
+        fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#000" text-anchor="middle" font-size="32" font-style="italic"
+     font-family="KaTeX_Main, KaTeX_Math, serif">
+    <text x="132" y="97">a</text>
+    <text x="317" y="97">b</text>
+    <text x="240" y="187">x</text>
+  </g>
+</svg>

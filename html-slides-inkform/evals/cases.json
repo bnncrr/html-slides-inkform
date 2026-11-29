@@ -1,0 +1,50 @@
+[
+  {
+    "id": "m-20min",
+    "input": "20 分钟方法汇报。三个新符号，分两步推出一个命题，再核对适用范围和估算结果。",
+    "expect": {
+      "register": "M",
+      "required_layouts": ["s-setup", "s-derive", "s-prop", "s-assumption", "table"],
+      "pages": [16, 22],
+      "hard_max": 24,
+      "max_seconds": 1200,
+      "sketch_exceptions": [0, 2]
+    },
+    "fail_if": ["新符号无定义", "推导或命题按普通内容页压缩到 60 秒", "一个推导页超过四行行间式"]
+  },
+  {
+    "id": "s-20min",
+    "input": "20 分钟课堂短讲。以动作、视角和物件位置为主，共计划 31 个简笔画页、5 个纯文或数据页、5 个结构页。",
+    "expect": {
+      "register": "S",
+      "required_layouts": ["illustrated", "s-diptych", "s-triptych", "s-timeline", "s-wide"],
+      "pages": [28, 38],
+      "hard_max": 42,
+      "valid_41_page_example_seconds": 1193,
+      "math_exceptions": [0, 2]
+    },
+    "fail_if": ["删图后只损失装饰", "用 45–60 秒统管所有简笔画页", "每个轻公式页超过一行行间式或两段短行内式"]
+  },
+  {
+    "id": "mixed-20min",
+    "input": "先用两个相同视角展示条件变化，再建立变量、验证等式并复核结果。20 分钟主讲。",
+    "expect": {
+      "register": "混合",
+      "required_layouts": ["s-diptych", "s-math-sketch", "s-setup", "s-derive", "table"],
+      "pages": [20, 30],
+      "max_seconds": 1200,
+      "bridge_per_boundary": 1,
+      "bridge_total": 2
+    },
+    "fail_if": ["每页交错混排两种主语域", "桥页放多幅图或多行行间式", "把过宽式静默缩到 0.85 以下"]
+  },
+  {
+    "id": "legacy",
+    "input": "迁入旧逐页页码稿和带 #chrome/#pn 的旧单例稿。保留原组件节点及链接。",
+    "expect": {
+      "fixtures": {"legacy-a.html": 3, "legacy-b.html": 5},
+      "required_layouts": ["compare", "s-setup", "s-prop", "has-compare-art", "has-wide-art", "everyday-grid", "sequence"]
+    },
+    "fail_if": ["单例页眉在打印时消失或重复", "公式或图表为空时就绪信号缺失", "图文重叠或旧外部引文链接被当成加载依赖"]
+  }
+]
